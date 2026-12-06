@@ -49,6 +49,8 @@ next serial number, and set four attributes:
 - `data-asset` — the file whose downloads are counted, so the checksum file
   sitting beside it is not counted as another copy of the tool.
 - `data-name` — the title and breadcrumb in the dialog.
+- `data-size` (optional) — the size the dialog shows if GitHub's API cannot be
+  reached, such as `about 30 MB`; without it the dialog says `about 20 MB`.
 - `data-detail` — the `id` of the template below.
 
 In the last cell, point the **Download** link at

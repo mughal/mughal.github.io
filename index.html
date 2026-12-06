@@ -233,6 +233,27 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
         </div>
       </td>
     </tr>
+    <tr class="tool" tabindex="0" data-repo="mughal/trantor"
+        data-asset="trantor.exe" data-name="Trantor"
+        data-detail="d-trantor" data-size="about 15 MB">
+      <td class="c-n">2</td>
+      <td class="c-name">
+        <a href="https://github.com/mughal/trantor">Trantor</a>
+        <span class="sub">Windows 10 / 11 &middot; Rust &middot; early build</span>
+      </td>
+      <td class="c-what">Finds the file you know is on this computer somewhere,
+          by its name or by the words inside it, without sending anything
+          anywhere.</td>
+      <td class="c-get">
+        <a class="get"
+           href="https://github.com/mughal/trantor/releases/latest/download/trantor.exe">Download</a>
+        <div class="verify">
+          <span class="lbl">SHA-256</span>
+          <code class="hash">published with the release</code>
+          <code class="cmd">Get-FileHash .\trantor.exe</code>
+        </div>
+      </td>
+    </tr>
   </tbody>
 </table>
 </div>
@@ -276,6 +297,43 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
      and delete it when you are bored of it. It is not code-signed, so the first
      run summons SmartScreen. Check the hash below, then
      <b>More info &rarr; Run anyway</b>.</p>
+</template>
+
+<template id="d-trantor">
+  <p class="one-line">Finds the file you know is on this computer somewhere
+     &mdash; by its name, by the words inside it, and, if you let it, by what
+     it is about.</p>
+  <div class="chips">
+    <span class="chip">Windows 10 / 11</span>
+    <span class="chip">Rust</span>
+    <span class="chip">no installer</span>
+    <span class="chip">works offline</span>
+    <span class="chip">early build</span>
+  </div>
+  <p>You tick the folders it may read; it reads nothing else. It then builds an
+     index on your own disk and keeps it current in the background, pausable
+     whenever the fan gets ideas. Searching it covers:</p>
+  <ul>
+    <li>file names and paths, as you type, with the exact matches first</li>
+    <li>the text inside Word, Excel, PowerPoint, PDF, OpenDocument, plain
+        text, HTML and email files, with a short excerpt and the page, slide
+        or sheet it came from</li>
+    <li>a dashboard of what you have by type &mdash; documents, sheets, PDFs,
+        images, videos &mdash; with a preview beside the list</li>
+  </ul>
+  <p><b>Search by meaning is optional, and the model for it is not in the
+     download.</b> Trantor offers to fetch it for you (an English model of
+     about 134 MB) and only does so when you say yes; that is the only time it
+     touches the network. With it, a search for <i>pump pressure problems</i>
+     also finds the report that only says <i>the reservoir pump lost
+     pressure</i>. Without it, names and document text are searched exactly as
+     before &mdash; you lose nothing by declining.</p>
+  <p>The index lives in <code>%LOCALAPPDATA%\Trantor</code>; delete that folder
+     and the exe and it is gone. Nothing is installed, no administrator rights
+     are needed, and the source has no licence yet, so read it by all means but
+     do not build on it. It is not code-signed, so the first run summons
+     SmartScreen. Check the hash below, then <b>More info &rarr; Run
+     anyway</b>.</p>
 </template>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
@@ -401,7 +459,8 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     var facts = sheet.querySelector(".facts");
     facts.querySelector(".v").textContent = s && s.version
       ? s.version + (s.date ? " · " + s.date : "") : "Latest release";
-    facts.querySelector(".sz").textContent = s && s.size ? bytes(s.size) : "about 20 MB";
+    facts.querySelector(".sz").textContent = s && s.size
+      ? bytes(s.size) : (row.getAttribute("data-size") || "about 20 MB");
     facts.querySelector(".dl").textContent = s ? s.downloads.toLocaleString() : "—";
 
     document.getElementById("sheet-hash").textContent =
