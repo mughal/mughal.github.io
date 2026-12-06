@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Utilities — small Windows tools, built with AI, source open</title>
-<meta name="description" content="Free Windows utilities written with AI coding tools. Source code for every one of them, binaries built in the open, nothing installed and nothing sent anywhere.">
+<title>Utilities — small Windows tools, written by a machine, read by a human</title>
+<meta name="description" content="Free Windows utilities written with AI coding tools. One executable each, the full source for every one of them, no installer, no account and nothing sent anywhere.">
 <meta name="color-scheme" content="light dark">
 <style>
 :root {
@@ -12,13 +12,14 @@
   --line: #e4e7ec; --card: #fafbfc; --raise: #ffffff;
   --accent: #1f5fd0; --accent-fg: #ffffff; --ok: #1f7a3d; --warn: #9a5b00;
   --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px rgba(16, 24, 40, .06);
+  --sheet-shadow: 0 10px 50px rgba(16, 24, 40, .22);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121418; --fg: #e8eaed; --muted: #9aa3ad; --faint: #767f89;
     --line: #262a31; --card: #181b20; --raise: #1d2127;
     --accent: #7ea2f7; --accent-fg: #11151b; --ok: #6ec58a; --warn: #e0a458;
-    --shadow: none;
+    --shadow: none; --sheet-shadow: 0 10px 50px rgba(0, 0, 0, .6);
   }
 }
 * { box-sizing: border-box; }
@@ -28,13 +29,18 @@ body {
   font: 16px/1.62 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 820px; margin: 0 auto; padding: 60px 22px 90px; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 58px 22px 90px; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.12; margin: 0; letter-spacing: -0.025em; }
+h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 6px 0 0; letter-spacing: -0.028em; }
 h2 { font-size: 21px; margin: 52px 0 12px; letter-spacing: -0.015em; }
-h3 { font-size: 20px; margin: 0; letter-spacing: -0.015em; }
 p { margin: 14px 0; }
-.lede { font-size: 18px; color: var(--muted); margin: 14px 0 0; max-width: 62ch; }
+.kicker {
+  font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--faint); font-weight: 600; margin: 0;
+}
+.lede { font-size: 18.5px; color: var(--muted); margin: 16px 0 0; max-width: 64ch; }
+.lede + .lede { margin-top: 12px; }
+.lede b { color: var(--fg); font-weight: 600; }
 code {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.88em;
   background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
@@ -49,28 +55,88 @@ pre code { background: none; border: 0; padding: 0; }
 .stats {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
   background: var(--line); border: 1px solid var(--line); border-radius: 12px;
-  overflow: hidden; margin: 32px 0 0;
+  overflow: hidden; margin: 34px 0 0;
 }
 .stat { background: var(--bg); padding: 16px 18px; }
 .stat b { display: block; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
 .stat span { color: var(--muted); font-size: 13.5px; }
-@media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
 
-/* ---- a tool ---- */
-.tool {
-  border: 1px solid var(--line); border-radius: 14px; background: var(--card);
-  padding: 22px 24px; margin: 20px 0;
+/* ---- the table of tools ---- */
+.tablewrap {
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: var(--card); margin: 18px 0 0;
 }
-.tool:hover { background: var(--raise); box-shadow: var(--shadow); }
-.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+table.tools { width: 100%; border-collapse: separate; border-spacing: 0; }
+.tools th {
+  text-align: left; font-size: 12px; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--faint); font-weight: 650; padding: 11px 14px; background: var(--bg);
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.tools td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tools tbody tr:last-child td { border-bottom: 0; }
+.tools tbody tr { cursor: pointer; }
+.tools tbody tr:hover { background: var(--raise); }
+.tools tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.c-n { width: 46px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.c-name { width: 170px; }
+.c-name a { font-weight: 650; text-decoration: none; }
+.c-name a:hover { text-decoration: underline; }
+.c-name .sub { display: block; color: var(--faint); font-size: 12.5px; line-height: 1.5; }
+.c-what { color: var(--muted); font-size: 15px; }
+.c-dl { width: 98px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.c-get { width: 112px; white-space: nowrap; }
+.get { font-weight: 600; font-size: 14.5px; text-decoration: none; }
+.get:hover { text-decoration: underline; }
+.hint { color: var(--faint); font-size: 13.5px; margin: 10px 0 0; }
+@media (max-width: 680px) {
+  .tools .c-dl, .tools th.c-dl { display: none; }
+  .c-what { font-size: 14.5px; }
+  .c-name { width: auto; }
+}
+/* On a phone the row becomes a small block: number, name and the download
+   link on one line, with what it does underneath, so nothing is dropped. */
+@media (max-width: 520px) {
+  .tools thead { display: none; }
+  .tools tbody tr { display: grid; grid-template-columns: 24px 1fr auto; gap: 3px 10px; padding: 13px 14px; }
+  .tools tbody tr + tr { border-top: 1px solid var(--line); }
+  .tools td { border: 0; padding: 0; }
+  .c-n { grid-area: 1 / 1; }
+  .c-name { grid-area: 1 / 2; }
+  .c-get { grid-area: 1 / 3; text-align: right; }
+  .c-what { grid-area: 2 / 2 / 2 / 4; }
+}
+
+/* ---- the dialog ---- */
+dialog.sheet {
+  border: 1px solid var(--line); padding: 0; background: var(--raise); color: var(--fg);
+  border-radius: 14px; width: min(660px, calc(100vw - 28px));
+  max-height: min(88vh, 940px); overflow: hidden; box-shadow: var(--sheet-shadow);
+}
+dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
+.sheet form { display: flex; flex-direction: column; max-height: inherit; }
+.sheet-head {
+  padding: 16px 20px 14px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: flex-start; gap: 12px; background: var(--card);
+}
+.crumb { font-size: 13px; color: var(--faint); margin: 0 0 2px; }
+.crumb span { color: var(--muted); }
+.sheet-head h3 { font-size: 21px; margin: 0; letter-spacing: -0.018em; }
+.x {
+  margin-left: auto; border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+  border-radius: 8px; font-size: 16px; line-height: 1; padding: 7px 10px; cursor: pointer;
+}
+.x:hover { color: var(--fg); }
+.sheet-body { padding: 18px 20px 22px; overflow-y: auto; }
+.sheet-body p { color: var(--muted); }
+.sheet-body ul { color: var(--muted); margin: 10px 0 0; padding-left: 20px; }
+.sheet-body li { margin: 4px 0; }
+.one-line { font-size: 17px; color: var(--fg) !important; margin: 0 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
 .chip {
   font-size: 12px; color: var(--muted); border: 1px solid var(--line);
   border-radius: 999px; padding: 2px 9px; background: var(--bg); white-space: nowrap;
 }
-.one-line { font-size: 17px; margin: 10px 0 0; }
-.tool p { color: var(--muted); }
-.tool ul { color: var(--muted); margin: 10px 0 0; padding-left: 20px; }
-.tool li { margin: 3px 0; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
@@ -79,12 +145,11 @@ pre code { background: none; border: 0; padding: 0; }
 }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .btn:hover { filter: brightness(1.05); }
-.facts { color: var(--faint); font-size: 13.5px; margin: 12px 0 0; }
+.facts { color: var(--faint); font-size: 13.5px; margin: 14px 0 0; }
 .facts b { color: var(--muted); font-weight: 600; }
 
 .note { border-left: 3px solid var(--warn); padding: 2px 0 2px 15px; color: var(--muted); margin: 16px 0; }
-.soon { color: var(--faint); font-size: 14.5px; margin-top: 26px; }
-footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13.5px; }
+footer { margin-top: 58px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13.5px; }
 footer p { margin: 8px 0; }
 </style>
 </head>
@@ -92,119 +157,171 @@ footer p { margin: 8px 0; }
 <div class="wrap">
 
 <header>
-  <h1>Utilities</h1>
-  <p class="lede">Small Windows tools, written with AI coding tools, with the
-     source left open. Take the binary, or read every line and build it
-     yourself.</p>
+  <p class="kicker">Written by a machine &middot; read by a human &middot; yours for nothing</p>
+  <h1>Utilities nobody asked for</h1>
+  <p class="lede">Small Windows tools that each fix one irritating thing. No
+     installer, no account, no sign-in, no onboarding tour, no newsletter, no
+     cookie banner, no premium tier, no business model. <b>One executable and
+     the source code that produced it.</b></p>
+  <p class="lede">Yes, an AI wrote them. Yes, you can read every line before you
+     run them &mdash; which is rather more than you can say for most of what is
+     already installed on your computer.</p>
 </header>
 
 <div class="stats">
-  <div class="stat"><b id="n-tools">1</b><span>utility</span></div>
-  <div class="stat"><b id="n-downloads">&mdash;</b><span>downloads</span></div>
-  <div class="stat"><b>100%</b><span>source published</span></div>
+  <div class="stat"><b id="n-tools">1</b><span id="l-tools">utility</span></div>
+  <div class="stat"><b id="n-downloads">&mdash;</b><span>downloads so far</span></div>
+  <div class="stat"><b>0</b><span>trackers on this page</span></div>
 </div>
 
-<h2>What this is</h2>
+<h2>The utilities</h2>
 
-<p>Each of these was built with an AI coding assistant &mdash; the work of
-describing a problem, reading what came back, testing it and correcting it. The
-source is public for all of them, which is the point: you can see what that
-process actually produces, line by line, rather than take anyone's word for it.
-They are not demos. They are tools made because something was needed, and
-they are free.</p>
+<p>Click a row for the full story. Or skip the story and take the exe &mdash;
+nobody is marking attendance.</p>
 
-<h2>The tools</h2>
+<div class="tablewrap">
+<table class="tools">
+  <thead>
+    <tr>
+      <th class="c-n">#</th>
+      <th class="c-name">Utility</th>
+      <th class="c-what">What it does</th>
+      <th class="c-dl">Downloads</th>
+      <th class="c-get">Get it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="tool" tabindex="0" data-repo="mughal/lookingglass"
+        data-asset="lookingglass.exe" data-name="Looking Glass"
+        data-detail="d-lookingglass">
+      <td class="c-n">1</td>
+      <td class="c-name">
+        <a href="https://github.com/mughal/lookingglass">Looking Glass</a>
+        <span class="sub">Windows 10 / 11 &middot; Rust</span>
+      </td>
+      <td class="c-what">Shows what your browsers quietly keep about you, then
+          clears the parts you choose.</td>
+      <td class="c-dl"><b class="dl">&mdash;</b></td>
+      <td class="c-get"><a class="get"
+          href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
-<section class="tool" data-repo="mughal/lookingglass" data-asset="lookingglass.exe">
-  <div class="head">
-    <h3>Looking Glass</h3>
-    <span class="chip">Windows 10 / 11</span>
-    <span class="chip">Rust</span>
-    <span class="chip">no installer</span>
-  </div>
-  <p class="one-line">Shows what your browsers keep about you &mdash; then
-     clears the parts you choose.</p>
-  <p>It reads every Chrome, Edge, Brave, Vivaldi, Opera and Firefox profile on
-     the machine and says who holds data about you and what survives a clear-up:</p>
-  <ul>
-    <li>sites keeping storage that nothing can account for &mdash; ranked above
-        the companies you do recognise</li>
-    <li>what &ldquo;clear cookies&rdquo; leaves behind: Local Storage, IndexedDB,
-        service workers</li>
-    <li>extensions that can read every page you open, and Windows switches that
-        leave collection on</li>
-  </ul>
-  <p>Every finding explains the risk in plain terms. Where the fix is one it can
-     make safely, a button does it &mdash; after showing exactly what will
-     change, keeping a copy of whatever it removes, and refusing to touch a
-     browser's files while that browser is running. Saved passwords and cards
-     are only ever counted, never read.</p>
-  <div class="row">
-    <a class="btn primary" href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download for Windows</a>
-    <a class="btn" href="https://github.com/mughal/lookingglass">Source</a>
-    <a class="btn" href="https://github.com/mughal/lookingglass/releases">All releases</a>
-  </div>
-  <p class="facts">
-    <span class="v">Latest release</span> &middot;
-    <span class="sz">about 20 MB</span> &middot;
-    <b class="dl">&mdash;</b> downloads
-  </p>
-</section>
-
-<p class="soon">More to come &mdash; each one lands here with its source and a
-   build you can check.</p>
+<p class="hint">More will appear here. Each one arrives with its source, a build
+you can check, and the same total absence of a marketing department.</p>
 
 <h2>How these are built</h2>
 
-<p>Written with AI assistance, then read and corrected by hand, with tests for
-the parts that would be expensive to get wrong. Those tests run on every
-release build, and the binaries themselves are built by GitHub Actions from the
-tagged commit &mdash; not uploaded from anyone's desktop &mdash; each with a
+<p>An AI coding tool writes them; the tedious parts &mdash; deciding what the
+thing should actually do, reading the result, disagreeing with it, writing tests
+for whatever would be expensive to get wrong &mdash; stay human. Those tests run
+on every release, and the binaries are compiled by GitHub Actions straight from
+the tagged commit rather than uploaded from somebody's desktop, each with a
 provenance attestation. So the exe you download and the source you can read are
-the same thing by construction, which matters rather more when a machine helped
+the same thing by construction. That matters a little more when a machine helped
 write it.</p>
 
 <h2>Before you run any of these</h2>
 
-<p><strong>Nothing is installed and nothing is sent anywhere.</strong> Each is a
-single executable: put it where you like, run it, delete it when you are done.
-They read your own machine and tell you what they find.</p>
+<p><strong>Nothing is installed and nothing is sent anywhere.</strong> Each tool
+is a single executable: put it wherever you like, run it, delete it when you are
+bored of it. They read your own machine and tell you what they found.</p>
 
-<p><strong>They are not code-signed,</strong> so the first run brings up
-SmartScreen &mdash; <em>Windows protected your PC</em>. A signing certificate is
-an annual bill, and these are free tools. Check the file instead: every release
-publishes the SHA-256 of its exe, and PowerShell will tell you what you actually
-downloaded.</p>
+<p><strong>They are not code-signed,</strong> so the first run summons
+SmartScreen and its cheerful <em>Windows protected your PC</em>. A signing
+certificate is an annual bill and these are free, so Windows has decided to be
+suspicious on your behalf. Fair enough &mdash; check the file yourself instead.
+Every release publishes the SHA-256 of its exe, and PowerShell will tell you
+what you actually downloaded.</p>
 
 <pre><code>Get-FileHash .\lookingglass.exe</code></pre>
 
-<p>If that matches the release, choose <strong>More info &rarr; Run anyway</strong>.</p>
+<p>If that matches the release, pick <strong>More info &rarr; Run anyway</strong>.</p>
 
-<p class="note">With the GitHub CLI installed you can go further and check that
-the file came out of the source you just read:</p>
+<p class="note">With the GitHub CLI you can go one better and confirm the file
+really did come out of the source you just read:</p>
 
 <pre><code>gh attestation verify .\lookingglass.exe -R mughal/lookingglass</code></pre>
 
 <footer>
   <p>Download counts come from GitHub's own API when you open this page, and
-     count every download of a release file &mdash; mirrors and bots
-     included.</p>
+     count every download of a release file &mdash; mirrors, bots and people
+     who downloaded it twice included.</p>
   <p>Source for everything, this page included, is on
      <a href="https://github.com/mughal">GitHub</a>.</p>
 </footer>
 
 </div>
 
-<script>
-// Version, size and download count for each tool, read from GitHub's releases
-// API when the page is opened. Nothing is loaded unless it works: if the call
-// fails or the rate limit is hit, the em-dashes written into the HTML stay as
-// they are and the page is no worse than static.
-(function () {
-  var tools = document.querySelectorAll(".tool[data-repo]");
-  document.getElementById("n-tools").textContent = tools.length;
+<!-- The detail for each tool. Cloned into the dialog when its row is clicked,
+     so the page keeps one dialog however many tools end up in the table. -->
+<template id="d-lookingglass">
+  <p class="one-line">Shows what your browsers keep about you &mdash; then
+     clears the parts you choose.</p>
+  <div class="chips">
+    <span class="chip">Windows 10 / 11</span>
+    <span class="chip">Rust</span>
+    <span class="chip">no installer</span>
+    <span class="chip">works offline</span>
+  </div>
+  <p>It reads every Chrome, Edge, Brave, Vivaldi, Opera and Firefox profile on
+     the machine and says who holds data about you and what survives a
+     clear-up:</p>
+  <ul>
+    <li>sites keeping storage that nothing can account for &mdash; ranked above
+        the household names, because you at least know who Google is</li>
+    <li>what &ldquo;clear cookies&rdquo; politely leaves behind: Local Storage,
+        IndexedDB, service workers</li>
+    <li>extensions entitled to read every page you open, and the Windows
+        switches that quietly leave collection turned on</li>
+  </ul>
+  <p>Every finding explains the actual risk in plain words. Where the fix is one
+     it can make safely, a button does it &mdash; after showing exactly what
+     will change, keeping a copy of whatever it removes, and flatly refusing to
+     touch a browser's files while that browser is running. Fixed items move out
+     of the way so you can see what is left. Saved passwords and cards are only
+     ever counted, never read.</p>
+</template>
 
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <form method="dialog">
+    <div class="sheet-head">
+      <div>
+        <p class="crumb">Utilities / <span id="sheet-crumb"></span></p>
+        <h3 id="sheet-title"></h3>
+      </div>
+      <button class="x" value="close" aria-label="Close">&#10005;</button>
+    </div>
+    <div class="sheet-body">
+      <div id="sheet-detail"></div>
+      <div class="row">
+        <a class="btn primary" id="sheet-dl">Download for Windows</a>
+        <a class="btn" id="sheet-src">Source</a>
+        <a class="btn" id="sheet-rel">All releases</a>
+      </div>
+      <p class="facts">
+        <span class="v">Latest release</span> &middot;
+        <span class="sz">about 20 MB</span> &middot;
+        <b class="dl">&mdash;</b> downloads
+      </p>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tr.tool[data-repo]"));
+
+  /* ---- version, size and download count, from GitHub's releases API ----
+     Nothing here is required: if the call fails or the hourly rate limit is
+     spent, the em-dashes written into the HTML stay as they are and the page
+     is no worse than static. */
   var total = 0, answered = 0;
+
+  document.getElementById("n-tools").textContent = rows.length;
+  document.getElementById("l-tools").textContent = rows.length === 1 ? "utility" : "utilities";
 
   function bytes(n) {
     if (!n) return null;
@@ -212,46 +329,91 @@ the file came out of the source you just read:</p>
     return (mb >= 10 ? Math.round(mb) : Math.round(mb * 10) / 10) + " MB";
   }
 
-  function render(tool, releases) {
-    var wanted = tool.getAttribute("data-asset");
-    var downloads = 0, newest = null, size = null;
+  function read(releases, wanted) {
+    var out = { downloads: 0, version: null, date: null, size: null }, newest = null;
     releases.forEach(function (r) {
       if (r.draft) return;
-      if (!newest) newest = r;
+      if (!newest) { newest = r; out.version = r.tag_name; out.date = (r.published_at || "").slice(0, 10); }
       (r.assets || []).forEach(function (a) {
         // The program itself, not the checksum file beside it: the number
         // people read as "downloads" should mean copies of the tool.
         if (a.name === wanted) {
-          downloads += a.download_count || 0;
-          if (r === newest) size = a.size;
+          out.downloads += a.download_count || 0;
+          if (r === newest) out.size = a.size;
         }
       });
     });
-
-    var facts = tool.querySelector(".facts");
-    if (newest) {
-      facts.querySelector(".v").textContent = newest.tag_name +
-        (newest.published_at ? " · " + newest.published_at.slice(0, 10) : "");
-    }
-    if (size) facts.querySelector(".sz").textContent = bytes(size);
-    facts.querySelector(".dl").textContent = downloads.toLocaleString();
-
-    total += downloads;
-    answered += 1;
-    if (answered === tools.length) {
-      document.getElementById("n-downloads").textContent = total.toLocaleString();
-    }
+    return out;
   }
 
-  tools.forEach(function (tool) {
-    var url = "https://api.github.com/repos/" + tool.getAttribute("data-repo") + "/releases";
+  rows.forEach(function (row) {
+    var url = "https://api.github.com/repos/" + row.getAttribute("data-repo") + "/releases";
     fetch(url, { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (releases) {
-        if (Array.isArray(releases) && releases.length) render(tool, releases);
+        if (!Array.isArray(releases) || !releases.length) return;
+        var got = read(releases, row.getAttribute("data-asset"));
+        row.stats = got;
+        row.querySelector(".dl").textContent = got.downloads.toLocaleString();
+        total += got.downloads;
+        answered += 1;
+        if (answered === rows.length) {
+          document.getElementById("n-downloads").textContent = total.toLocaleString();
+        }
       })
       .catch(function () { /* leave the page as written */ });
   });
+
+  /* ---- the detail dialog ---- */
+  var sheet = document.getElementById("sheet");
+  var detail = document.getElementById("sheet-detail");
+  var last = null;
+
+  function show(row) {
+    var repo = row.getAttribute("data-repo");
+    var asset = row.getAttribute("data-asset");
+    var name = row.getAttribute("data-name");
+    var tpl = document.getElementById(row.getAttribute("data-detail"));
+
+    document.getElementById("sheet-title").textContent = name;
+    document.getElementById("sheet-crumb").textContent = name;
+    detail.textContent = "";
+    if (tpl) detail.appendChild(tpl.content.cloneNode(true));
+
+    document.getElementById("sheet-dl").href =
+      "https://github.com/" + repo + "/releases/latest/download/" + asset;
+    document.getElementById("sheet-src").href = "https://github.com/" + repo;
+    document.getElementById("sheet-rel").href = "https://github.com/" + repo + "/releases";
+
+    var s = row.stats;
+    var facts = sheet.querySelector(".facts");
+    facts.querySelector(".v").textContent = s && s.version
+      ? s.version + (s.date ? " · " + s.date : "") : "Latest release";
+    facts.querySelector(".sz").textContent = s && s.size ? bytes(s.size) : "about 20 MB";
+    facts.querySelector(".dl").textContent = s ? s.downloads.toLocaleString() : "—";
+
+    last = row;
+    if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+  }
+
+  rows.forEach(function (row) {
+    row.addEventListener("click", function (e) {
+      // The download link in the row does its own job; the tool's name becomes
+      // the dialog here, and stays a plain link to the source without script.
+      if (e.target.closest("a.get")) return;
+      var a = e.target.closest("a");
+      if (a) e.preventDefault();
+      show(row);
+    });
+    row.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(row); }
+    });
+  });
+
+  // Clicking the backdrop closes it: the form fills the whole dialog, so a
+  // click landing on the dialog itself landed outside the content.
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener("close", function () { if (last) last.focus(); });
 })();
 </script>
 </body>
