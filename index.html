@@ -243,7 +243,7 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     </tr>
     <tr class="tool" tabindex="0" data-repo="mughal/trantor"
         data-asset="trantor.exe" data-name="Trantor"
-        data-detail="d-trantor" data-size="about 15 MB">
+        data-detail="d-trantor" data-size="about 45 MB">
       <td class="c-n">2</td>
       <td class="c-name">
         <a href="https://github.com/mughal/trantor">Trantor</a>
@@ -318,6 +318,7 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     <span class="chip">no installer</span>
     <span class="chip">works offline</span>
     <span class="chip">early build</span>
+    <span class="chip">optional AI</span>
     <span class="chip">Apache-2.0</span>
   </div>
   <p>You tick the folders it may read; it reads nothing else. It then builds an
@@ -333,11 +334,17 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
   </ul>
   <p><b>Search by meaning is optional, and the model for it is not in the
      download.</b> Trantor offers to fetch it for you (an English model of
-     about 134 MB) and only does so when you say yes; that is the only time it
-     touches the network. With it, a search for <i>pump pressure problems</i>
+     about 134 MB) on first run and only does so when you say yes. With it, a search for <i>pump pressure problems</i>
      also finds the report that only says <i>the reservoir pump lost
      pressure</i>. Without it, names and document text are searched exactly as
      before &mdash; you lose nothing by declining.</p>
+  <p><b>The AI assistant is optional too, and off until you set it up.</b>
+     Point it at any OpenAI-compatible service, your own or a hosted one, and
+     Trantor summarises documents, PDFs, sheets and pictures in the background
+     and answers questions from your files with numbered sources. It says so
+     wherever content would be sent, keeps the key in Windows Credential
+     Manager, and without it makes no network calls beyond the model download
+     you agreed to.</p>
   <p>The index lives in <code>%LOCALAPPDATA%\Trantor</code>; delete that folder
      and the exe and it is gone. Nothing is installed, no administrator rights
      are needed, and the source is open under the Apache-2.0 licence, so read
