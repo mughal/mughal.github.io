@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utilities</title>
+<meta name="description" content="Small Windows tools. Source you can read, binaries built in the open.">
+<style>
+:root {
+  --bg: #ffffff; --fg: #17191c; --muted: #5c6570; --line: #e3e6ea; --card: #f7f8fa;
+  --accent: #1f5fd0; --ok: #1f7a3d; --warn: #9a5b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a; --fg: #e8eaed; --muted: #9aa3ad; --line: #2a2e34; --card: #1c1f23;
+    --accent: #8fa6f5; --ok: #6ec58a; --warn: #e0a458;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 56px 22px 80px; }
+header p { color: var(--muted); margin: 6px 0 0; }
+h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 20px; margin: 44px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 19px; margin: 0; letter-spacing: -0.01em; }
+a { color: var(--accent); }
+code, kbd {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em;
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+}
+pre {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 12px 14px; overflow-x: auto; margin: 10px 0 0;
+}
+pre code { background: none; border: 0; padding: 0; }
+
+.tool { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 20px 22px; margin: 22px 0; }
+.tool .what { color: var(--muted); margin: 8px 0 0; }
+.tool ul { color: var(--muted); margin: 10px 0 0; padding-left: 20px; }
+.tool li { margin: 2px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.btn {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+  border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #14171c; } }
+.btn:hover { filter: brightness(1.06); }
+.meta { color: var(--muted); font-size: 14px; margin-left: 2px; }
+.note { border-left: 3px solid var(--warn); padding: 2px 0 2px 14px; color: var(--muted); margin: 14px 0; }
+footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Utilities</h1>
+  <p>Small Windows tools. The source is there to read, and the binaries are
+     built from it in the open.</p>
+</header>
+
+<section class="tool">
+  <h3>Looking Glass</h3>
+  <p class="what">A local audit of what your browsers keep about you, and a way
+     to act on it. It reads every Chrome, Edge, Brave, Vivaldi, Opera and
+     Firefox profile on the machine and shows who has data about you:</p>
+  <ul>
+    <li>domains holding cookies and site storage &mdash; including the ones
+        nothing can account for, which rank above the companies you recognise</li>
+    <li>what survives &ldquo;clear cookies&rdquo;: Local Storage, IndexedDB,
+        service workers</li>
+    <li>extensions that can read every page you open</li>
+    <li>Windows and browser switches that leave collection on</li>
+  </ul>
+  <p class="what">Each finding says why it matters and what to do. Where the
+     change is one it can make safely, a button does it &mdash; after showing
+     exactly what will change, keeping a copy of whatever it removes, and
+     refusing to touch a browser's files while that browser is running. Saved
+     passwords and cards are only ever counted, never read.</p>
+  <div class="row">
+    <a class="btn primary" href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download for Windows</a>
+    <a class="btn" href="https://github.com/mughal/lookingglass">Source</a>
+    <a class="btn" href="https://github.com/mughal/lookingglass/releases">All releases</a>
+    <span class="meta">One .exe, about 20&nbsp;MB. Windows 10 or 11, 64-bit.</span>
+  </div>
+</section>
+
+<h2>Before you run any of these</h2>
+
+<p><strong>Nothing is installed and nothing is sent anywhere.</strong> Each of
+these is a single executable: put it where you like, run it, delete it when you
+are done. They read your own machine and tell you what they find.</p>
+
+<p><strong>They are not code-signed,</strong> so the first run brings up
+SmartScreen &mdash; <em>Windows protected your PC</em>. A signing certificate
+is an annual bill, and these are free tools. Check the file instead: every
+release lists the SHA-256 of its exe, and PowerShell will tell you what you
+actually downloaded.</p>
+
+<pre><code>Get-FileHash .\lookingglass.exe</code></pre>
+
+<p>If that matches the release, choose <strong>More info &rarr; Run anyway</strong>.</p>
+
+<p class="note">The binaries are built by GitHub Actions from the tagged commit,
+not uploaded from anyone's desktop, and each one carries a provenance
+attestation. With the GitHub CLI installed you can check that the file came
+from the source you just read:</p>
+
+<pre><code>gh attestation verify .\lookingglass.exe -R mughal/lookingglass</code></pre>
+
+<p>Or skip the download and build it yourself &mdash; every repository here says
+how, and it is usually two commands.</p>
+
+<footer>
+  Source for everything, including this page, is on
+  <a href="https://github.com/mughal">GitHub</a>.
+</footer>
+
+</div>
+</body>
+</html>
