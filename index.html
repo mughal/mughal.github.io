@@ -4,22 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utilities — small Windows tools, written by a machine, read by a human</title>
-<meta name="description" content="Free Windows utilities written with AI coding tools. One executable each, the full source for every one of them, no installer, no account and nothing sent anywhere.">
+<meta name="description" content="Free Windows utilities written with AI coding tools. One executable each, the full source for every one of them, the SHA-256 beside the download, and nothing sent anywhere.">
 <meta name="color-scheme" content="light dark">
 <style>
 :root {
   --bg: #ffffff; --fg: #15181c; --muted: #5c6570; --faint: #8b949e;
   --line: #e4e7ec; --card: #fafbfc; --raise: #ffffff;
-  --accent: #1f5fd0; --accent-fg: #ffffff; --ok: #1f7a3d; --warn: #9a5b00;
-  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px rgba(16, 24, 40, .06);
+  --accent: #1f5fd0; --accent-fg: #ffffff;
   --sheet-shadow: 0 10px 50px rgba(16, 24, 40, .22);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #121418; --fg: #e8eaed; --muted: #9aa3ad; --faint: #767f89;
     --line: #262a31; --card: #181b20; --raise: #1d2127;
-    --accent: #7ea2f7; --accent-fg: #11151b; --ok: #6ec58a; --warn: #e0a458;
-    --shadow: none; --sheet-shadow: 0 10px 50px rgba(0, 0, 0, .6);
+    --accent: #7ea2f7; --accent-fg: #11151b;
+    --sheet-shadow: 0 10px 50px rgba(0, 0, 0, .6);
   }
 }
 * { box-sizing: border-box; }
@@ -29,43 +28,44 @@ body {
   font: 16px/1.62 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 820px; margin: 0 auto; padding: 58px 22px 90px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 56px 22px 48px; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-h1 { font-size: clamp(30px, 6vw, 42px); line-height: 1.1; margin: 6px 0 0; letter-spacing: -0.028em; }
-h2 { font-size: 21px; margin: 52px 0 12px; letter-spacing: -0.015em; }
-p { margin: 14px 0; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+}
+pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 13px; }
+
+/* ---- the opening, with the numbers in a column down the right ---- */
+.top { display: grid; grid-template-columns: 1fr 210px; gap: 40px; align-items: start; }
 .kicker {
   font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
   color: var(--faint); font-weight: 600; margin: 0;
 }
-.lede { font-size: 18.5px; color: var(--muted); margin: 16px 0 0; max-width: 64ch; }
-.lede + .lede { margin-top: 12px; }
+h1 { font-size: clamp(30px, 5.5vw, 42px); line-height: 1.1; margin: 8px 0 0; letter-spacing: -0.028em; }
+.lede { font-size: 18.5px; color: var(--muted); margin: 18px 0 0; max-width: 60ch; }
 .lede b { color: var(--fg); font-weight: 600; }
-code {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.88em;
-  background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
-}
-pre {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 13px 15px; overflow-x: auto; margin: 12px 0 0;
-}
-pre code { background: none; border: 0; padding: 0; }
 
-/* ---- the numbers strip ---- */
-.stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-  background: var(--line); border: 1px solid var(--line); border-radius: 12px;
-  overflow: hidden; margin: 34px 0 0;
+.stats { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+.stat { padding: 13px 16px; }
+.stat + .stat { border-top: 1px solid var(--line); }
+.stat b { display: block; font-size: 23px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.3; }
+.stat span { color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) {
+  .top { grid-template-columns: 1fr; gap: 26px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .stat + .stat { border-top: 0; border-left: 1px solid var(--line); }
 }
-.stat { background: var(--bg); padding: 16px 18px; }
-.stat b { display: block; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
-.stat span { color: var(--muted); font-size: 13.5px; }
-@media (max-width: 560px) { .stats { grid-template-columns: 1fr; } }
+@media (max-width: 430px) {
+  .stats { grid-template-columns: 1fr; }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+}
 
 /* ---- the table of tools ---- */
+.hint { color: var(--faint); font-size: 13.5px; margin: 40px 0 10px; }
 .tablewrap {
-  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
-  background: var(--card); margin: 18px 0 0;
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card);
 }
 table.tools { width: 100%; border-collapse: separate; border-spacing: 0; }
 .tools th {
@@ -73,41 +73,59 @@ table.tools { width: 100%; border-collapse: separate; border-spacing: 0; }
   color: var(--faint); font-weight: 650; padding: 11px 14px; background: var(--bg);
   border-bottom: 1px solid var(--line); white-space: nowrap;
 }
-.tools td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tools td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tools tbody tr:last-child td { border-bottom: 0; }
 .tools tbody tr { cursor: pointer; }
 .tools tbody tr:hover { background: var(--raise); }
 .tools tbody tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .c-n { width: 46px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.c-name { width: 170px; }
+.c-name { width: 168px; }
 .c-name a { font-weight: 650; text-decoration: none; }
 .c-name a:hover { text-decoration: underline; }
 .c-name .sub { display: block; color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 .c-what { color: var(--muted); font-size: 15px; }
-.c-dl { width: 98px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
-.c-get { width: 112px; white-space: nowrap; }
-.get { font-weight: 600; font-size: 14.5px; text-decoration: none; }
-.get:hover { text-decoration: underline; }
-.hint { color: var(--faint); font-size: 13.5px; margin: 10px 0 0; }
-@media (max-width: 680px) {
-  .tools .c-dl, .tools th.c-dl { display: none; }
-  .c-what { font-size: 14.5px; }
-  .c-name { width: auto; }
+.c-get { width: 310px; }
+
+/* download link, then the two things you need to check what you downloaded */
+.get {
+  display: inline-block; font-weight: 600; font-size: 14.5px; text-decoration: none;
+  background: var(--accent); color: var(--accent-fg); border-radius: 8px; padding: 7px 14px;
 }
-/* On a phone the row becomes a small block: number, name and the download
-   link on one line, with what it does underneath, so nothing is dropped. */
-@media (max-width: 520px) {
+.get:hover { filter: brightness(1.06); }
+.verify { margin-top: 11px; font-size: 12px; color: var(--faint); line-height: 1.5; }
+.verify .lbl { letter-spacing: .04em; text-transform: uppercase; font-weight: 650; }
+.verify .hash {
+  display: block; margin: 3px 0 7px; padding: 5px 7px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 5px; color: var(--fg);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11.5px; line-height: 1.5; word-break: break-all; user-select: all;
+}
+.verify .cmd {
+  display: block; padding: 5px 7px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 5px; color: var(--muted);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11.5px; white-space: nowrap; overflow-x: auto; user-select: all;
+}
+
+/* On a phone a row becomes a small block, so no column has to be dropped. */
+@media (max-width: 620px) {
   .tools thead { display: none; }
-  .tools tbody tr { display: grid; grid-template-columns: 24px 1fr auto; gap: 3px 10px; padding: 13px 14px; }
+  .tools tbody tr { display: grid; grid-template-columns: 24px 1fr; gap: 4px 10px; padding: 14px; }
   .tools tbody tr + tr { border-top: 1px solid var(--line); }
   .tools td { border: 0; padding: 0; }
   .c-n { grid-area: 1 / 1; }
-  .c-name { grid-area: 1 / 2; }
-  .c-get { grid-area: 1 / 3; text-align: right; }
-  .c-what { grid-area: 2 / 2 / 2 / 4; }
+  .c-name { grid-area: 1 / 2; width: auto; }
+  .c-what { grid-area: 2 / 2; }
+  .c-get { grid-area: 3 / 2; width: auto; margin-top: 8px; }
 }
 
-/* ---- the dialog ---- */
+footer {
+  margin-top: 34px; color: var(--faint); font-size: 13px;
+  display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+footer p { margin: 0; }
+
+/* ---- the detail dialog ---- */
 dialog.sheet {
   border: 1px solid var(--line); padding: 0; background: var(--raise); color: var(--fg);
   border-radius: 14px; width: min(660px, calc(100vw - 28px));
@@ -120,7 +138,6 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
   display: flex; align-items: flex-start; gap: 12px; background: var(--card);
 }
 .crumb { font-size: 13px; color: var(--faint); margin: 0 0 2px; }
-.crumb span { color: var(--muted); }
 .sheet-head h3 { font-size: 21px; margin: 0; letter-spacing: -0.018em; }
 .x {
   margin-left: auto; border: 1px solid var(--line); background: var(--bg); color: var(--muted);
@@ -128,10 +145,10 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
 }
 .x:hover { color: var(--fg); }
 .sheet-body { padding: 18px 20px 22px; overflow-y: auto; }
-.sheet-body p { color: var(--muted); }
+.sheet-body p { color: var(--muted); margin: 14px 0 0; }
 .sheet-body ul { color: var(--muted); margin: 10px 0 0; padding-left: 20px; }
 .sheet-body li { margin: 4px 0; }
-.one-line { font-size: 17px; color: var(--fg) !important; margin: 0 0 4px; }
+.sheet-body .one-line { font-size: 17px; color: var(--fg); margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; }
 .chip {
   font-size: 12px; color: var(--muted); border: 1px solid var(--line);
@@ -147,50 +164,43 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
 .btn:hover { filter: brightness(1.05); }
 .facts { color: var(--faint); font-size: 13.5px; margin: 14px 0 0; }
 .facts b { color: var(--muted); font-weight: 600; }
-
-/* ---- the checksum, so the Get-FileHash advice has something to match ---- */
 .hashbox {
-  margin: 18px 0 0; padding: 14px 15px; border: 1px solid var(--line);
+  margin: 16px 0 0; padding: 13px 15px; border: 1px solid var(--line);
   border-radius: 10px; background: var(--card);
 }
 .hashbox p { margin: 0; font-size: 13.5px; color: var(--muted); }
-.hashbox p.cmp { margin-top: 13px; }
+.hashbox p.cmp { margin-top: 12px; }
 .hashbox .hash {
-  display: block; margin: 9px 0 0; padding: 8px 10px; background: var(--bg);
-  word-break: break-all; font-size: 12.5px; line-height: 1.55; color: var(--fg);
+  display: block; margin: 8px 0 0; padding: 8px 10px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; color: var(--fg);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px; line-height: 1.55; word-break: break-all; user-select: all;
 }
-.hashbox pre { margin: 9px 0 0; background: var(--bg); }
-
-.note { border-left: 3px solid var(--warn); padding: 2px 0 2px 15px; color: var(--muted); margin: 16px 0; }
-footer { margin-top: 58px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13.5px; }
-footer p { margin: 8px 0; }
+.hashbox pre { margin: 8px 0 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header>
-  <p class="kicker">Written by a machine &middot; read by a human &middot; yours for nothing</p>
-  <h1>Utilities nobody asked for</h1>
-  <p class="lede">Small Windows tools that each fix one irritating thing. No
-     installer, no account, no sign-in, no onboarding tour, no newsletter, no
-     cookie banner, no premium tier, no business model. <b>One executable and
-     the source code that produced it.</b></p>
-  <p class="lede">Yes, an AI wrote them. Yes, you can read every line before you
-     run them &mdash; which is rather more than you can say for most of what is
-     already installed on your computer.</p>
+<header class="top">
+  <div>
+    <p class="kicker">Written by a machine &middot; read by a human &middot; yours for nothing</p>
+    <h1>Utilities nobody asked for</h1>
+    <p class="lede">Small Windows tools that each fix one irritating thing. No
+       installer, no account, no telemetry, no newsletter, no premium tier, no
+       business model. <b>Yes, an AI wrote them. Yes, you can read every line
+       before you run them</b> &mdash; which is rather more than you can say for
+       most of what is already installed on your computer.</p>
+  </div>
+  <aside class="stats">
+    <div class="stat"><b id="n-tools">1</b><span id="l-tools">utility</span></div>
+    <div class="stat"><b id="n-downloads">&mdash;</b><span>downloads</span></div>
+    <div class="stat"><b>0</b><span>trackers on this page</span></div>
+  </aside>
 </header>
 
-<div class="stats">
-  <div class="stat"><b id="n-tools">1</b><span id="l-tools">utility</span></div>
-  <div class="stat"><b id="n-downloads">&mdash;</b><span>downloads so far</span></div>
-  <div class="stat"><b>0</b><span>trackers on this page</span></div>
-</div>
-
-<h2>The utilities</h2>
-
-<p>Click a row for the full story. Or skip the story and take the exe &mdash;
-nobody is marking attendance.</p>
+<p class="hint">Click a row for the detail. The hash is the SHA-256 of the file
+   the Download link gives you &mdash; run the line under it and compare.</p>
 
 <div class="tablewrap">
 <table class="tools">
@@ -199,8 +209,7 @@ nobody is marking attendance.</p>
       <th class="c-n">#</th>
       <th class="c-name">Utility</th>
       <th class="c-what">What it does</th>
-      <th class="c-dl">Downloads</th>
-      <th class="c-get">Get it</th>
+      <th class="c-get">Download &amp; check it</th>
     </tr>
   </thead>
   <tbody>
@@ -214,68 +223,29 @@ nobody is marking attendance.</p>
       </td>
       <td class="c-what">Shows what your browsers quietly keep about you, then
           clears the parts you choose.</td>
-      <td class="c-dl"><b class="dl">&mdash;</b></td>
-      <td class="c-get"><a class="get"
-          href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download</a></td>
+      <td class="c-get">
+        <a class="get"
+           href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download</a>
+        <div class="verify">
+          <span class="lbl">SHA-256</span>
+          <code class="hash">published with the release</code>
+          <code class="cmd">Get-FileHash .\lookingglass.exe</code>
+        </div>
+      </td>
     </tr>
   </tbody>
 </table>
 </div>
 
-<p class="hint">More will appear here. Each one arrives with its source, a build
-you can check, and the same total absence of a marketing department.</p>
-
-<h2>How these are built</h2>
-
-<p>An AI coding tool writes them; the tedious parts &mdash; deciding what the
-thing should actually do, reading the result, disagreeing with it, writing tests
-for whatever would be expensive to get wrong &mdash; stay human. Those tests run
-on every release, and the binaries are compiled by GitHub Actions straight from
-the tagged commit rather than uploaded from somebody's desktop, each with a
-provenance attestation. So the exe you download and the source you can read are
-the same thing by construction. That matters a little more when a machine helped
-write it.</p>
-
-<h2>Before you run any of these</h2>
-
-<p><strong>Nothing is installed and nothing is sent anywhere.</strong> Each tool
-is a single executable: put it wherever you like, run it, delete it when you are
-bored of it. They read your own machine and tell you what they found.</p>
-
-<p><strong>They are not code-signed,</strong> so the first run summons
-SmartScreen and its cheerful <em>Windows protected your PC</em>. A signing
-certificate is an annual bill and these are free, so Windows has decided to be
-suspicious on your behalf. Fair enough &mdash; check the file yourself instead.
-PowerShell will tell you exactly what you downloaded:</p>
-
-<pre><code>Get-FileHash .\lookingglass.exe</code></pre>
-
-<p>The number it should match is published in three places, all of them the
-same number: in the dialog for that tool on this page, in the notes on its
-<a href="https://github.com/mughal/lookingglass/releases/latest">release
-page</a>, and in the
-<a href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe.sha256">checksum
-file</a> sitting beside the exe. If it matches, pick <strong>More info &rarr;
-Run anyway</strong>. If it does not, delete the file &mdash; something between
-GitHub and you has been creative.</p>
-
-<p class="note">With the GitHub CLI you can go one better and confirm the file
-really did come out of the source you just read:</p>
-
-<pre><code>gh attestation verify .\lookingglass.exe -R mughal/lookingglass</code></pre>
-
 <footer>
-  <p>Download counts come from GitHub's own API when you open this page, and
-     count every download of a release file &mdash; mirrors, bots and people
-     who downloaded it twice included.</p>
-  <p>Source for everything, this page included, is on
-     <a href="https://github.com/mughal">GitHub</a>.</p>
+  <p>Weekend hobby.</p>
+  <p><a href="https://github.com/mughal">github.com/mughal</a></p>
 </footer>
 
 </div>
 
 <!-- The detail for each tool. Cloned into the dialog when its row is clicked,
-     so the page keeps one dialog however many tools end up in the table. -->
+     so the page keeps one dialog however many tools the table holds. -->
 <template id="d-lookingglass">
   <p class="one-line">Shows what your browsers keep about you &mdash; then
      clears the parts you choose.</p>
@@ -302,6 +272,10 @@ really did come out of the source you just read:</p>
      touch a browser's files while that browser is running. Fixed items move out
      of the way so you can see what is left. Saved passwords and cards are only
      ever counted, never read.</p>
+  <p>Nothing is installed and nothing is sent anywhere: one executable, run it
+     and delete it when you are bored of it. It is not code-signed, so the first
+     run summons SmartScreen. Check the hash below, then
+     <b>More info &rarr; Run anyway</b>.</p>
 </template>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
@@ -341,10 +315,10 @@ really did come out of the source you just read:</p>
 (function () {
   var rows = Array.prototype.slice.call(document.querySelectorAll("tr.tool[data-repo]"));
 
-  /* ---- version, size and download count, from GitHub's releases API ----
-     Nothing here is required: if the call fails or the hourly rate limit is
-     spent, the em-dashes written into the HTML stay as they are and the page
-     is no worse than static. */
+  /* ---- version, size, download count and checksum, from GitHub's releases
+     API. Nothing here is required: if the call fails or the hourly rate limit
+     is spent, what is written into the HTML stays as it is and the page is no
+     worse than static. */
   var total = 0, answered = 0;
 
   document.getElementById("n-tools").textContent = rows.length;
@@ -366,9 +340,9 @@ really did come out of the source you just read:</p>
         out.version = r.tag_name;
         out.date = (r.published_at || "").slice(0, 10);
         out.notes = r.html_url;
-        // The release notes carry the SHA-256 the workflow computed. Reading
-        // it from there costs no extra request, and it is the same number as
-        // the .sha256 file sitting beside the exe.
+        // The release notes carry the SHA-256 the build workflow computed, so
+        // reading it from there costs no extra request. It is the same number
+        // as the .sha256 file sitting beside the exe.
         var m = (r.body || "").match(/\b[a-f0-9]{64}\b/);
         out.hash = m ? m[0] : null;
       }
@@ -392,7 +366,7 @@ really did come out of the source you just read:</p>
         if (!Array.isArray(releases) || !releases.length) return;
         var got = read(releases, row.getAttribute("data-asset"));
         row.stats = got;
-        row.querySelector(".dl").textContent = got.downloads.toLocaleString();
+        if (got.hash) row.querySelector(".verify .hash").textContent = got.hash;
         total += got.downloads;
         answered += 1;
         if (answered === rows.length) {
@@ -430,9 +404,6 @@ really did come out of the source you just read:</p>
     facts.querySelector(".sz").textContent = s && s.size ? bytes(s.size) : "about 20 MB";
     facts.querySelector(".dl").textContent = s ? s.downloads.toLocaleString() : "—";
 
-    // The checksum, so "check the file" has something to check against. The
-    // link goes to the release itself either way, which is where the hash is
-    // published and where the .sha256 file beside the exe can be downloaded.
     document.getElementById("sheet-hash").textContent =
       s && s.hash ? s.hash : "published with the release — open the release page";
     document.getElementById("sheet-notes").href =
@@ -445,9 +416,10 @@ really did come out of the source you just read:</p>
 
   rows.forEach(function (row) {
     row.addEventListener("click", function (e) {
-      // The download link in the row does its own job; the tool's name becomes
-      // the dialog here, and stays a plain link to the source without script.
+      // The download link does its own job, and selecting the hash to copy it
+      // should not be mistaken for a click on the row.
       if (e.target.closest("a.get")) return;
+      if (String(window.getSelection())) return;
       var a = e.target.closest("a");
       if (a) e.preventDefault();
       show(row);

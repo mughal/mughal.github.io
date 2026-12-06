@@ -15,21 +15,30 @@ minute or two of each push.
 
 ## How the page is laid out
 
-The tools are a table — serial number, name, what it does, downloads, and a
-download link — and clicking a row opens a dialog with the full write-up and
-the same download link. There is one `<dialog>` on the page however many tools
-the table holds; each tool's detail lives in a `<template>` that is cloned into
-it when its row is clicked.
+Three things, and deliberately nothing else: an opening paragraph, with the
+running totals in a column down the right; the table of tools; a one-line
+footer.
+
+Each row of the table carries the serial number, the name, what the tool does,
+and everything needed to get it and check it — the download link, the SHA-256
+of that build, and the `Get-FileHash` line to run against the file. Clicking a
+row opens a dialog with the full write-up and the same links and hash.
+
+There is one `<dialog>` however many tools the table holds; each tool's detail
+lives in a `<template>` cloned into it when its row is clicked. Anything long —
+how it works, what it will not touch, the SmartScreen warning — belongs in the
+template, not on the page.
 
 Without JavaScript the table still works: the row's name is a plain link to the
-source, and the download link in the row is a plain link to the newest build.
+source, the download link points at the newest build, and the hash reads
+"published with the release".
 
 ## Adding a tool
 
 Two pieces, and no code to change.
 
-**1. A row in the table.** Copy the existing `<tr class="tool">`, give the next
-serial number, and set three attributes:
+**1. A row in the table.** Copy the existing `<tr class="tool">`, give it the
+next serial number, and set four attributes:
 
 ```html
 <tr class="tool" tabindex="0" data-repo="owner/repo" data-asset="thing.exe"
@@ -42,48 +51,39 @@ serial number, and set three attributes:
 - `data-name` — the title and breadcrumb in the dialog.
 - `data-detail` — the `id` of the template below.
 
-Keep the `<b class="dl">` in the downloads cell: the count is written into it.
+In the last cell, point the **Download** link at
+`https://github.com/<owner>/<repo>/releases/latest/download/<file>` — that
+always resolves to the newest release, so the page needs no edit when you tag a
+new version. It 404s until that repository publishes its first release. Keep
+the `<div class="verify">` block with its `.hash` and `.cmd`: the hash is
+written into the first, and the second is the command for that file.
 
 **2. A template with the detail.** Copy `<template id="d-lookingglass">`, rename
-the `id` to match `data-detail`, and write the long description inside it. A
+the `id` to match `data-detail`, and write the long description inside it: a
 `<p class="one-line">`, a `<div class="chips">` of `<span class="chip">`s, then
 whatever paragraphs and lists the tool deserves.
 
-The dialog's download, source and releases links are built from `data-repo` and
-`data-asset`, so they need no editing. In the row itself, point the **Download**
-link at
-`https://github.com/<owner>/<repo>/releases/latest/download/<file>` — that
-always resolves to the newest release, so the page needs no edit when you tag a
-new version. It 404s until that repository publishes its first release.
+The dialog's download, source and releases links, and its `Get-FileHash` line,
+are built from `data-repo` and `data-asset`, so they need no editing.
 
 ## Where the numbers come from
 
-When the page opens it asks GitHub's own releases API for each tool, and fills
-in the version, the file size and the number of downloads — in the table row
-and, when a row is opened, in the dialog. One request per tool, no key, no
-third party.
+When the page opens it asks GitHub's own releases API for each tool, and reads
+out the version, the file size, the number of downloads and the checksum. One
+request per tool, no key, no third party.
+
+The SHA-256 comes from the release notes, where each release workflow writes it
+— one regex for a 64-character hex word. It is the same number as the `.sha256`
+file beside the exe, so the hash shown in the row is the hash of the file the
+Download link gives you.
 
 GitHub's unauthenticated API allows 60 requests an hour per visitor, which one
-page load will not trouble. If the call fails anyway, the em-dashes written
-into the HTML stay as they are and the page is no worse than static — so it
-never shows a wrong number, and never waits on a request to render.
+page load will not trouble. If the call fails anyway, what is written into the
+HTML stays as it is and the page is no worse than static — so it never shows a
+wrong number, and never waits on a request to render.
 
-Counts are GitHub's own: downloads of the release file, mirrors and bots
-included. They say nothing about how many people run the thing, and the page
-says so.
-
-## Where the checksum comes from
-
-Each release workflow computes the SHA-256 of the exe and writes it into the
-release notes (and into a `.sha256` file beside the exe). The page reads it out
-of the notes in the same releases call it already makes — one regex for a
-64-character hex word — and shows it in the dialog next to the `Get-FileHash`
-command, so "check the file" has something to check against without leaving the
-page.
-
-If that call fails, the dialog links to the release page instead, where the
-hash is published either way. A tool whose release notes do not contain a hash
-simply shows that link.
+Download counts are GitHub's own: downloads of the release file, mirrors and
+bots included. They say nothing about how many people run the thing.
 
 ## What is deliberately not here
 
