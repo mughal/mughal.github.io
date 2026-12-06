@@ -85,6 +85,9 @@ table.tools { width: 100%; border-collapse: separate; border-spacing: 0; }
 .c-name .sub { display: block; color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 .c-what { color: var(--muted); font-size: 15px; }
 .c-get { width: 310px; }
+.c-dl { width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
+.c-dl b { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+.c-dl .unit { display: none; }
 
 /* download link, then the two things you need to check what you downloaded */
 .get {
@@ -116,7 +119,10 @@ table.tools { width: 100%; border-collapse: separate; border-spacing: 0; }
   .c-n { grid-area: 1 / 1; }
   .c-name { grid-area: 1 / 2; width: auto; }
   .c-what { grid-area: 2 / 2; }
-  .c-get { grid-area: 3 / 2; width: auto; margin-top: 8px; }
+  .c-get { grid-area: 4 / 2; width: auto; margin-top: 8px; }
+  .c-dl { grid-area: 3 / 2; width: auto; text-align: left; color: var(--muted); font-size: 13.5px; }
+  .c-dl b { font-size: 13.5px; }
+  .c-dl .unit { display: inline; }
 }
 
 footer {
@@ -209,6 +215,7 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
       <th class="c-n">#</th>
       <th class="c-name">Utility</th>
       <th class="c-what">What it does</th>
+      <th class="c-dl">Downloads</th>
       <th class="c-get">Download &amp; check it</th>
     </tr>
   </thead>
@@ -223,6 +230,7 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
       </td>
       <td class="c-what">Shows what your browsers quietly keep about you, then
           clears the parts you choose.</td>
+      <td class="c-dl"><b class="count">&mdash;</b><span class="unit"> downloads</span></td>
       <td class="c-get">
         <a class="get"
            href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download</a>
@@ -244,6 +252,7 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
       <td class="c-what">Finds the file you know is on this computer somewhere,
           by its name or by the words inside it, without sending anything
           anywhere.</td>
+      <td class="c-dl"><b class="count">&mdash;</b><span class="unit"> downloads</span></td>
       <td class="c-get">
         <a class="get"
            href="https://github.com/mughal/trantor/releases/latest/download/trantor.exe">Download</a>
@@ -425,6 +434,7 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
         var got = read(releases, row.getAttribute("data-asset"));
         row.stats = got;
         if (got.hash) row.querySelector(".verify .hash").textContent = got.hash;
+        row.querySelector(".c-dl .count").textContent = got.downloads.toLocaleString();
         total += got.downloads;
         answered += 1;
         if (answered === rows.length) {
