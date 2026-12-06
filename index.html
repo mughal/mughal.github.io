@@ -3,56 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Utilities</title>
-<meta name="description" content="Small Windows tools. Source you can read, binaries built in the open.">
+<title>Utilities — small Windows tools, built with AI, source open</title>
+<meta name="description" content="Free Windows utilities written with AI coding tools. Source code for every one of them, binaries built in the open, nothing installed and nothing sent anywhere.">
+<meta name="color-scheme" content="light dark">
 <style>
 :root {
-  --bg: #ffffff; --fg: #17191c; --muted: #5c6570; --line: #e3e6ea; --card: #f7f8fa;
-  --accent: #1f5fd0; --ok: #1f7a3d; --warn: #9a5b00;
+  --bg: #ffffff; --fg: #15181c; --muted: #5c6570; --faint: #8b949e;
+  --line: #e4e7ec; --card: #fafbfc; --raise: #ffffff;
+  --accent: #1f5fd0; --accent-fg: #ffffff; --ok: #1f7a3d; --warn: #9a5b00;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px rgba(16, 24, 40, .06);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15171a; --fg: #e8eaed; --muted: #9aa3ad; --line: #2a2e34; --card: #1c1f23;
-    --accent: #8fa6f5; --ok: #6ec58a; --warn: #e0a458;
+    --bg: #121418; --fg: #e8eaed; --muted: #9aa3ad; --faint: #767f89;
+    --line: #262a31; --card: #181b20; --raise: #1d2127;
+    --accent: #7ea2f7; --accent-fg: #11151b; --ok: #6ec58a; --warn: #e0a458;
+    --shadow: none;
   }
 }
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
-  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+  font: 16px/1.62 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 760px; margin: 0 auto; padding: 56px 22px 80px; }
-header p { color: var(--muted); margin: 6px 0 0; }
-h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
-h2 { font-size: 20px; margin: 44px 0 10px; letter-spacing: -0.01em; }
-h3 { font-size: 19px; margin: 0; letter-spacing: -0.01em; }
-a { color: var(--accent); }
-code, kbd {
-  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.9em;
+.wrap { max-width: 820px; margin: 0 auto; padding: 60px 22px 90px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.12; margin: 0; letter-spacing: -0.025em; }
+h2 { font-size: 21px; margin: 52px 0 12px; letter-spacing: -0.015em; }
+h3 { font-size: 20px; margin: 0; letter-spacing: -0.015em; }
+p { margin: 14px 0; }
+.lede { font-size: 18px; color: var(--muted); margin: 14px 0 0; max-width: 62ch; }
+code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 0.88em;
   background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
 }
 pre {
-  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-  padding: 12px 14px; overflow-x: auto; margin: 10px 0 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 13px 15px; overflow-x: auto; margin: 12px 0 0;
 }
 pre code { background: none; border: 0; padding: 0; }
 
-.tool { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 20px 22px; margin: 22px 0; }
-.tool .what { color: var(--muted); margin: 8px 0 0; }
+/* ---- the numbers strip ---- */
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; margin: 32px 0 0;
+}
+.stat { background: var(--bg); padding: 16px 18px; }
+.stat b { display: block; font-size: 24px; font-weight: 650; letter-spacing: -0.02em; }
+.stat span { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+/* ---- a tool ---- */
+.tool {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  padding: 22px 24px; margin: 20px 0;
+}
+.tool:hover { background: var(--raise); box-shadow: var(--shadow); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.chip {
+  font-size: 12px; color: var(--muted); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 9px; background: var(--bg); white-space: nowrap;
+}
+.one-line { font-size: 17px; margin: 10px 0 0; }
+.tool p { color: var(--muted); }
 .tool ul { color: var(--muted); margin: 10px 0 0; padding-left: 20px; }
-.tool li { margin: 2px 0; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+.tool li { margin: 3px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
 .btn {
   display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
-  border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line);
-  background: var(--bg); color: var(--fg);
+  border-radius: 9px; padding: 10px 17px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); white-space: nowrap;
 }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn.primary { color: #14171c; } }
-.btn:hover { filter: brightness(1.06); }
-.meta { color: var(--muted); font-size: 14px; margin-left: 2px; }
-.note { border-left: 3px solid var(--warn); padding: 2px 0 2px 14px; color: var(--muted); margin: 14px 0; }
-footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn:hover { filter: brightness(1.05); }
+.facts { color: var(--faint); font-size: 13.5px; margin: 12px 0 0; }
+.facts b { color: var(--muted); font-weight: 600; }
+
+.note { border-left: 3px solid var(--warn); padding: 2px 0 2px 15px; color: var(--muted); margin: 16px 0; }
+.soon { color: var(--faint); font-size: 14.5px; margin-top: 26px; }
+footer { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13.5px; }
+footer p { margin: 8px 0; }
 </style>
 </head>
 <body>
@@ -60,67 +93,166 @@ footer { margin-top: 56px; border-top: 1px solid var(--line); padding-top: 18px;
 
 <header>
   <h1>Utilities</h1>
-  <p>Small Windows tools. The source is there to read, and the binaries are
-     built from it in the open.</p>
+  <p class="lede">Small Windows tools, written with AI coding tools, with the
+     source left open. Take the binary, or read every line and build it
+     yourself.</p>
 </header>
 
-<section class="tool">
-  <h3>Looking Glass</h3>
-  <p class="what">A local audit of what your browsers keep about you, and a way
-     to act on it. It reads every Chrome, Edge, Brave, Vivaldi, Opera and
-     Firefox profile on the machine and shows who has data about you:</p>
+<div class="stats">
+  <div class="stat"><b id="n-tools">1</b><span>utility</span></div>
+  <div class="stat"><b id="n-downloads">&mdash;</b><span>downloads</span></div>
+  <div class="stat"><b>100%</b><span>source published</span></div>
+</div>
+
+<h2>What this is</h2>
+
+<p>Each of these was built with an AI coding assistant &mdash; the work of
+describing a problem, reading what came back, testing it and correcting it. The
+source is public for all of them, which is the point: you can see what that
+process actually produces, line by line, rather than take anyone's word for it.
+They are not demos. They are tools made because something was needed, and
+they are free.</p>
+
+<h2>The tools</h2>
+
+<section class="tool" data-repo="mughal/lookingglass" data-asset="lookingglass.exe">
+  <div class="head">
+    <h3>Looking Glass</h3>
+    <span class="chip">Windows 10 / 11</span>
+    <span class="chip">Rust</span>
+    <span class="chip">no installer</span>
+  </div>
+  <p class="one-line">Shows what your browsers keep about you &mdash; then
+     clears the parts you choose.</p>
+  <p>It reads every Chrome, Edge, Brave, Vivaldi, Opera and Firefox profile on
+     the machine and says who holds data about you and what survives a clear-up:</p>
   <ul>
-    <li>domains holding cookies and site storage &mdash; including the ones
-        nothing can account for, which rank above the companies you recognise</li>
-    <li>what survives &ldquo;clear cookies&rdquo;: Local Storage, IndexedDB,
+    <li>sites keeping storage that nothing can account for &mdash; ranked above
+        the companies you do recognise</li>
+    <li>what &ldquo;clear cookies&rdquo; leaves behind: Local Storage, IndexedDB,
         service workers</li>
-    <li>extensions that can read every page you open</li>
-    <li>Windows and browser switches that leave collection on</li>
+    <li>extensions that can read every page you open, and Windows switches that
+        leave collection on</li>
   </ul>
-  <p class="what">Each finding says why it matters and what to do. Where the
-     change is one it can make safely, a button does it &mdash; after showing
-     exactly what will change, keeping a copy of whatever it removes, and
-     refusing to touch a browser's files while that browser is running. Saved
-     passwords and cards are only ever counted, never read.</p>
+  <p>Every finding explains the risk in plain terms. Where the fix is one it can
+     make safely, a button does it &mdash; after showing exactly what will
+     change, keeping a copy of whatever it removes, and refusing to touch a
+     browser's files while that browser is running. Saved passwords and cards
+     are only ever counted, never read.</p>
   <div class="row">
     <a class="btn primary" href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe">Download for Windows</a>
     <a class="btn" href="https://github.com/mughal/lookingglass">Source</a>
     <a class="btn" href="https://github.com/mughal/lookingglass/releases">All releases</a>
-    <span class="meta">One .exe, about 20&nbsp;MB. Windows 10 or 11, 64-bit.</span>
   </div>
+  <p class="facts">
+    <span class="v">Latest release</span> &middot;
+    <span class="sz">about 20 MB</span> &middot;
+    <b class="dl">&mdash;</b> downloads
+  </p>
 </section>
+
+<p class="soon">More to come &mdash; each one lands here with its source and a
+   build you can check.</p>
+
+<h2>How these are built</h2>
+
+<p>Written with AI assistance, then read and corrected by hand, with tests for
+the parts that would be expensive to get wrong. Those tests run on every
+release build, and the binaries themselves are built by GitHub Actions from the
+tagged commit &mdash; not uploaded from anyone's desktop &mdash; each with a
+provenance attestation. So the exe you download and the source you can read are
+the same thing by construction, which matters rather more when a machine helped
+write it.</p>
 
 <h2>Before you run any of these</h2>
 
-<p><strong>Nothing is installed and nothing is sent anywhere.</strong> Each of
-these is a single executable: put it where you like, run it, delete it when you
-are done. They read your own machine and tell you what they find.</p>
+<p><strong>Nothing is installed and nothing is sent anywhere.</strong> Each is a
+single executable: put it where you like, run it, delete it when you are done.
+They read your own machine and tell you what they find.</p>
 
 <p><strong>They are not code-signed,</strong> so the first run brings up
-SmartScreen &mdash; <em>Windows protected your PC</em>. A signing certificate
-is an annual bill, and these are free tools. Check the file instead: every
-release lists the SHA-256 of its exe, and PowerShell will tell you what you
-actually downloaded.</p>
+SmartScreen &mdash; <em>Windows protected your PC</em>. A signing certificate is
+an annual bill, and these are free tools. Check the file instead: every release
+publishes the SHA-256 of its exe, and PowerShell will tell you what you actually
+downloaded.</p>
 
 <pre><code>Get-FileHash .\lookingglass.exe</code></pre>
 
 <p>If that matches the release, choose <strong>More info &rarr; Run anyway</strong>.</p>
 
-<p class="note">The binaries are built by GitHub Actions from the tagged commit,
-not uploaded from anyone's desktop, and each one carries a provenance
-attestation. With the GitHub CLI installed you can check that the file came
-from the source you just read:</p>
+<p class="note">With the GitHub CLI installed you can go further and check that
+the file came out of the source you just read:</p>
 
 <pre><code>gh attestation verify .\lookingglass.exe -R mughal/lookingglass</code></pre>
 
-<p>Or skip the download and build it yourself &mdash; every repository here says
-how, and it is usually two commands.</p>
-
 <footer>
-  Source for everything, including this page, is on
-  <a href="https://github.com/mughal">GitHub</a>.
+  <p>Download counts come from GitHub's own API when you open this page, and
+     count every download of a release file &mdash; mirrors and bots
+     included.</p>
+  <p>Source for everything, this page included, is on
+     <a href="https://github.com/mughal">GitHub</a>.</p>
 </footer>
 
 </div>
+
+<script>
+// Version, size and download count for each tool, read from GitHub's releases
+// API when the page is opened. Nothing is loaded unless it works: if the call
+// fails or the rate limit is hit, the em-dashes written into the HTML stay as
+// they are and the page is no worse than static.
+(function () {
+  var tools = document.querySelectorAll(".tool[data-repo]");
+  document.getElementById("n-tools").textContent = tools.length;
+
+  var total = 0, answered = 0;
+
+  function bytes(n) {
+    if (!n) return null;
+    var mb = n / 1048576;
+    return (mb >= 10 ? Math.round(mb) : Math.round(mb * 10) / 10) + " MB";
+  }
+
+  function render(tool, releases) {
+    var wanted = tool.getAttribute("data-asset");
+    var downloads = 0, newest = null, size = null;
+    releases.forEach(function (r) {
+      if (r.draft) return;
+      if (!newest) newest = r;
+      (r.assets || []).forEach(function (a) {
+        // The program itself, not the checksum file beside it: the number
+        // people read as "downloads" should mean copies of the tool.
+        if (a.name === wanted) {
+          downloads += a.download_count || 0;
+          if (r === newest) size = a.size;
+        }
+      });
+    });
+
+    var facts = tool.querySelector(".facts");
+    if (newest) {
+      facts.querySelector(".v").textContent = newest.tag_name +
+        (newest.published_at ? " · " + newest.published_at.slice(0, 10) : "");
+    }
+    if (size) facts.querySelector(".sz").textContent = bytes(size);
+    facts.querySelector(".dl").textContent = downloads.toLocaleString();
+
+    total += downloads;
+    answered += 1;
+    if (answered === tools.length) {
+      document.getElementById("n-downloads").textContent = total.toLocaleString();
+    }
+  }
+
+  tools.forEach(function (tool) {
+    var url = "https://api.github.com/repos/" + tool.getAttribute("data-repo") + "/releases";
+    fetch(url, { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (releases) {
+        if (Array.isArray(releases) && releases.length) render(tool, releases);
+      })
+      .catch(function () { /* leave the page as written */ });
+  });
+})();
+</script>
 </body>
 </html>
