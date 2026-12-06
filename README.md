@@ -72,6 +72,19 @@ Counts are GitHub's own: downloads of the release file, mirrors and bots
 included. They say nothing about how many people run the thing, and the page
 says so.
 
+## Where the checksum comes from
+
+Each release workflow computes the SHA-256 of the exe and writes it into the
+release notes (and into a `.sha256` file beside the exe). The page reads it out
+of the notes in the same releases call it already makes — one regex for a
+64-character hex word — and shows it in the dialog next to the `Get-FileHash`
+command, so "check the file" has something to check against without leaving the
+page.
+
+If that call fails, the dialog links to the release page instead, where the
+hash is published either way. A tool whose release notes do not contain a hash
+simply shows that link.
+
 ## What is deliberately not here
 
 No analytics, no trackers, no cookies, no fonts or scripts from anyone else's

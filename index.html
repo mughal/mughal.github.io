@@ -148,6 +148,19 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
 .facts { color: var(--faint); font-size: 13.5px; margin: 14px 0 0; }
 .facts b { color: var(--muted); font-weight: 600; }
 
+/* ---- the checksum, so the Get-FileHash advice has something to match ---- */
+.hashbox {
+  margin: 18px 0 0; padding: 14px 15px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--card);
+}
+.hashbox p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.hashbox p.cmp { margin-top: 13px; }
+.hashbox .hash {
+  display: block; margin: 9px 0 0; padding: 8px 10px; background: var(--bg);
+  word-break: break-all; font-size: 12.5px; line-height: 1.55; color: var(--fg);
+}
+.hashbox pre { margin: 9px 0 0; background: var(--bg); }
+
 .note { border-left: 3px solid var(--warn); padding: 2px 0 2px 15px; color: var(--muted); margin: 16px 0; }
 footer { margin-top: 58px; border-top: 1px solid var(--line); padding-top: 20px; color: var(--faint); font-size: 13.5px; }
 footer p { margin: 8px 0; }
@@ -233,12 +246,18 @@ bored of it. They read your own machine and tell you what they found.</p>
 SmartScreen and its cheerful <em>Windows protected your PC</em>. A signing
 certificate is an annual bill and these are free, so Windows has decided to be
 suspicious on your behalf. Fair enough &mdash; check the file yourself instead.
-Every release publishes the SHA-256 of its exe, and PowerShell will tell you
-what you actually downloaded.</p>
+PowerShell will tell you exactly what you downloaded:</p>
 
 <pre><code>Get-FileHash .\lookingglass.exe</code></pre>
 
-<p>If that matches the release, pick <strong>More info &rarr; Run anyway</strong>.</p>
+<p>The number it should match is published in three places, all of them the
+same number: in the dialog for that tool on this page, in the notes on its
+<a href="https://github.com/mughal/lookingglass/releases/latest">release
+page</a>, and in the
+<a href="https://github.com/mughal/lookingglass/releases/latest/download/lookingglass.exe.sha256">checksum
+file</a> sitting beside the exe. If it matches, pick <strong>More info &rarr;
+Run anyway</strong>. If it does not, delete the file &mdash; something between
+GitHub and you has been creative.</p>
 
 <p class="note">With the GitHub CLI you can go one better and confirm the file
 really did come out of the source you just read:</p>
@@ -306,6 +325,14 @@ really did come out of the source you just read:</p>
         <span class="sz">about 20 MB</span> &middot;
         <b class="dl">&mdash;</b> downloads
       </p>
+      <div class="hashbox">
+        <p>SHA-256 of that build, <a id="sheet-notes">as published with the
+           release</a>:</p>
+        <code class="hash" id="sheet-hash">on the release page</code>
+        <p class="cmp">Run this on the file you downloaded and the two should
+           be the same thing:</p>
+        <pre><code id="sheet-cmd">Get-FileHash .\thing.exe</code></pre>
+      </div>
     </div>
   </form>
 </dialog>
@@ -330,10 +357,21 @@ really did come out of the source you just read:</p>
   }
 
   function read(releases, wanted) {
-    var out = { downloads: 0, version: null, date: null, size: null }, newest = null;
+    var out = { downloads: 0, version: null, date: null, size: null, hash: null, notes: null },
+        newest = null;
     releases.forEach(function (r) {
       if (r.draft) return;
-      if (!newest) { newest = r; out.version = r.tag_name; out.date = (r.published_at || "").slice(0, 10); }
+      if (!newest) {
+        newest = r;
+        out.version = r.tag_name;
+        out.date = (r.published_at || "").slice(0, 10);
+        out.notes = r.html_url;
+        // The release notes carry the SHA-256 the workflow computed. Reading
+        // it from there costs no extra request, and it is the same number as
+        // the .sha256 file sitting beside the exe.
+        var m = (r.body || "").match(/\b[a-f0-9]{64}\b/);
+        out.hash = m ? m[0] : null;
+      }
       (r.assets || []).forEach(function (a) {
         // The program itself, not the checksum file beside it: the number
         // people read as "downloads" should mean copies of the tool.
@@ -391,6 +429,15 @@ really did come out of the source you just read:</p>
       ? s.version + (s.date ? " · " + s.date : "") : "Latest release";
     facts.querySelector(".sz").textContent = s && s.size ? bytes(s.size) : "about 20 MB";
     facts.querySelector(".dl").textContent = s ? s.downloads.toLocaleString() : "—";
+
+    // The checksum, so "check the file" has something to check against. The
+    // link goes to the release itself either way, which is where the hash is
+    // published and where the .sha256 file beside the exe can be downloaded.
+    document.getElementById("sheet-hash").textContent =
+      s && s.hash ? s.hash : "published with the release — open the release page";
+    document.getElementById("sheet-notes").href =
+      s && s.notes ? s.notes : "https://github.com/" + repo + "/releases/latest";
+    document.getElementById("sheet-cmd").textContent = "Get-FileHash .\\" + asset;
 
     last = row;
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
