@@ -1,0 +1,19 @@
+name = "utils"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "utils.hrvertica.com", custom_domain = true }]
+
+rules = [{ type = "Text", globs = ["**/*.html"], fallthrough = true }]
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "utils-stats"
+database_id = "98bce170-f482-4a45-9521-e38b7bac1be9"
+
+# Secrets, set with `npx wrangler secret put <NAME>`, never written here:
+#   GITHUB_TOKEN  fine-grained token, public repositories read-only
+#   STATS_KEY     the password for /stats
