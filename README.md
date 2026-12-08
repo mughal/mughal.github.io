@@ -87,8 +87,10 @@ The SHA-256 comes from the release notes, where each release workflow writes it
 file beside the exe, so the hash shown in the row is the hash of the file the
 Download link gives you.
 
-GitHub's unauthenticated API allows 60 requests an hour per visitor, which one
-page load will not trouble. If the call fails anyway, what is written into the
+GitHub's unauthenticated API allows 60 requests an hour per network address,
+shared by everything on that network (scripts and other tools included), so it
+can run out. Each answer is therefore kept in the browser's `localStorage`, and
+when GitHub refuses, the page shows the last numbers that browser saw. If the call fails anyway, what is written into the
 HTML stays as it is and the page is no worse than static — so it never shows a
 wrong number, and never waits on a request to render.
 

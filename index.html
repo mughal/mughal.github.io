@@ -452,23 +452,44 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     return out;
   }
 
+  /* GitHub allows 60 unauthenticated API calls an hour per network, shared by
+     everything on it, so a reload can be refused. The last good answer is kept
+     in this browser's localStorage and shown instead; it never leaves it. */
+  function remember(repo, got) {
+    try { localStorage.setItem("rel:" + repo, JSON.stringify(got)); } catch (e) {}
+  }
+  function recall(repo) {
+    try { return JSON.parse(localStorage.getItem("rel:" + repo)); } catch (e) { return null; }
+  }
+
+  function apply(row, got) {
+    row.stats = got;
+    if (got.hash) row.querySelector(".verify .hash").textContent = got.hash;
+    row.querySelector(".c-dl .count").textContent = got.downloads.toLocaleString();
+    total += got.downloads;
+    answered += 1;
+    if (answered === rows.length) {
+      document.getElementById("n-downloads").textContent = total.toLocaleString();
+    }
+  }
+
   rows.forEach(function (row) {
-    var url = "https://api.github.com/repos/" + row.getAttribute("data-repo") + "/releases";
+    var repo = row.getAttribute("data-repo");
+    var url = "https://api.github.com/repos/" + repo + "/releases";
     fetch(url, { headers: { Accept: "application/vnd.github+json" } })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (releases) {
-        if (!Array.isArray(releases) || !releases.length) return;
+        if (!Array.isArray(releases) || !releases.length) return Promise.reject("empty");
         var got = read(releases, row.getAttribute("data-asset"));
-        row.stats = got;
-        if (got.hash) row.querySelector(".verify .hash").textContent = got.hash;
-        row.querySelector(".c-dl .count").textContent = got.downloads.toLocaleString();
-        total += got.downloads;
-        answered += 1;
-        if (answered === rows.length) {
-          document.getElementById("n-downloads").textContent = total.toLocaleString();
-        }
+        remember(repo, got);
+        apply(row, got);
       })
-      .catch(function () { /* leave the page as written */ });
+      .catch(function () {
+        // Refused or offline: show what this browser saw last time, if anything;
+        // otherwise leave the page as written.
+        var got = recall(repo);
+        if (got && typeof got.downloads === "number") apply(row, got);
+      });
   });
 
   /* ---- the detail dialog ---- */
