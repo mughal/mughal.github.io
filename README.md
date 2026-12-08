@@ -3,15 +3,10 @@
 The Utilities page: free Windows tools built with AI coding assistants, each
 linking to its own source and to the binary GitHub Actions built from it.
 
-`index.html` is the whole site — no build step, no generator, no dependencies,
-and nothing loaded from anyone else's server. Edit it and push; GitHub Pages
-serves it as it is.
-
-## Publishing
-
-In **Settings → Pages**, *Source* is **Deploy from a branch**, branch `master`,
-folder `/ (root)`. The site appears at <https://mughal.github.io> within a
-minute or two of each push.
+The page now lives at <https://utils.hrvertica.com>, served by the Cloudflare
+Worker in `worker/` (see [worker/README.md](worker/README.md)). The page itself
+is `worker/src/page.html`. The `index.html` here only sends visitors of
+mughal.github.io on to the new address.
 
 ## How the page is laid out
 
@@ -78,21 +73,14 @@ describes only the newest release; older notes live on the releases page.
 
 ## Where the numbers come from
 
-When the page opens it asks GitHub's own releases API for each tool, and reads
-out the version, the file size, the number of downloads and the checksum. One
-request per tool, no key, no third party.
+The Worker fetches each tool's latest release from GitHub's releases API with a
+token, caches the answer for ten minutes and writes the version, file size,
+download count and checksum into the page before sending it.
 
 The SHA-256 comes from the release notes, where each release workflow writes it
 — one regex for a 64-character hex word. It is the same number as the `.sha256`
 file beside the exe, so the hash shown in the row is the hash of the file the
 Download link gives you.
-
-GitHub's unauthenticated API allows 60 requests an hour per network address,
-shared by everything on that network (scripts and other tools included), so it
-can run out. Each answer is therefore kept in the browser's `localStorage`, and
-when GitHub refuses, the page shows the last numbers that browser saw. If the call fails anyway, what is written into the
-HTML stays as it is and the page is no worse than static — so it never shows a
-wrong number, and never waits on a request to render.
 
 Download counts are GitHub's own: downloads of the release file, mirrors and
 bots included. They say nothing about how many people run the thing.
@@ -100,6 +88,7 @@ bots included. They say nothing about how many people run the thing.
 ## What is deliberately not here
 
 No analytics, no trackers, no cookies, no fonts or scripts from anyone else's
-server. The page is plain HTML, one block of CSS and a short block of
+server. Visits and downloads are counted on the server as daily totals, with no
+cookies and no script. The page is plain HTML, one block of CSS and a short block of
 JavaScript, so a reader can see all of it with *View source* — which is the
 whole argument the page makes about the tools themselves.
