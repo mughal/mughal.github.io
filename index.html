@@ -84,6 +84,14 @@ table.tools { width: 100%; border-collapse: separate; border-spacing: 0; }
 .c-name a:hover { text-decoration: underline; }
 .c-name .sub { display: block; color: var(--faint); font-size: 12.5px; line-height: 1.5; }
 .c-what { color: var(--muted); font-size: 15px; }
+/* What the newest release changed. Edit by hand when a release ships. */
+.news {
+  margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--accent);
+  background: var(--bg); border-radius: 0 6px 6px 0; font-size: 13.5px; line-height: 1.5;
+}
+.news .ver { display: block; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 650; color: var(--faint); }
+.news ul { margin: 3px 0 0; padding-left: 17px; }
+.news li { margin: 2px 0; }
 .c-get { width: 310px; }
 .c-dl { width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
 .c-dl b { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
@@ -250,8 +258,19 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
         <span class="sub">Windows 10 / 11 &middot; Rust &middot; early build</span>
       </td>
       <td class="c-what">Finds the file you know is on this computer somewhere,
-          by its name or by the words inside it, without sending anything
-          anywhere.</td>
+          by its name, by the words inside it or by what it means. Nothing
+          leaves the computer unless you switch on the optional AI assistant.
+        <div class="news">
+          <span class="ver">New in v0.0.4</span>
+          <ul>
+            <li>A file it cannot read, such as a PDF that will not open, is now
+                skipped instead of stopping document reading, so search by
+                meaning gets to start.</li>
+            <li>The status bar shows which file it is on, as &ldquo;file N of
+                M&rdquo;.</li>
+          </ul>
+        </div>
+      </td>
       <td class="c-dl"><b class="count">&mdash;</b><span class="unit"> downloads</span></td>
       <td class="c-get">
         <a class="get"

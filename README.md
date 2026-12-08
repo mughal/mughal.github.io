@@ -68,6 +68,14 @@ whatever paragraphs and lists the tool deserves.
 The dialog's download, source and releases links, and its `Get-FileHash` line,
 are built from `data-repo` and `data-asset`, so they need no editing.
 
+## When a tool ships a new release
+
+The Download link and the hash follow the newest release by themselves. The
+one thing to edit by hand is the `<div class="news">` in that tool's row:
+change the version in `<span class="ver">New in vX.Y.Z</span>` and replace the
+list with what that release fixed or added, in a line or two each. It always
+describes only the newest release; older notes live on the releases page.
+
 ## Where the numbers come from
 
 When the page opens it asks GitHub's own releases API for each tool, and reads
