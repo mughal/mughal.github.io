@@ -4,6 +4,9 @@
 //                written in from GitHub's releases API (cached for 10 minutes)
 //   /dl/<slug>   counts a download, then redirects to the newest release file
 //   /stats       visits and downloads, behind a password (STATS_KEY)
+//   /latest/<slug>.json
+//                the newest release as a small version file, for an app's own
+//                "Check for updates" button (see `latest` below). Not counted.
 //
 // Everything the Worker counts is a number per day in D1. No cookies are set
 // and the page loads no script from anywhere. Unique visitors are counted the
@@ -33,7 +36,8 @@ export default {
     if (path === "/" || path === "/index.html") return page(request, env, ctx);
     if (path.startsWith("/dl/")) return download(path.slice(4), request, env, ctx);
     if (path === "/stats") return stats(request, env);
-    if (path === "/robots.txt") return text("User-agent: *\nDisallow: /dl/\nDisallow: /stats\n");
+    if (path.startsWith("/latest/")) return latest(path.slice(8), request, env, ctx);
+    if (path === "/robots.txt") return text("User-agent: *\nDisallow: /dl/\nDisallow: /stats\nDisallow: /latest/\n");
     return text("Not found\n", 404);
   },
 };
@@ -138,7 +142,7 @@ async function releases(repo, asset, env, ctx) {
 }
 
 function read(releases, wanted) {
-  const out = { downloads: 0, version: null, date: null, size: null, hash: null, notes: null };
+  const out = { downloads: 0, version: null, date: null, size: null, hash: null, notes: null, url: null, shaUrl: null };
   let newest = null;
   for (const r of releases) {
     if (r.draft) continue;
@@ -153,11 +157,54 @@ function read(releases, wanted) {
     for (const a of r.assets || []) {
       if (a.name === wanted) {
         out.downloads += a.download_count || 0;
-        if (r === newest) out.size = a.size;
+        if (r === newest) {
+          out.size = a.size;
+          out.url = a.browser_download_url || null;
+        }
       }
+      if (r === newest && a.name === `${wanted}.sha256`) out.shaUrl = a.browser_download_url || null;
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------- updates
+
+// The version file an app reads when its user presses "Check for updates".
+// SHA-256 from the release's `<asset>.sha256` file, else the first 64-hex
+// string in the release notes; no hash means 503. Not counted or logged.
+async function latest(name, request, env, ctx) {
+  if (request.method !== "GET" && request.method !== "HEAD") return text("Method not allowed\n", 405);
+  const slug = name.replace(/\.json$/, "");
+  const t = TOOLS[slug];
+  if (!t) return text("Not found\n", 404);
+
+  const got = await releases(t.repo, t.asset, env, ctx);
+  if (!got || !got.version || !got.size) return json({ error: "no release found" }, { "cache-control": "no-store" }, 503);
+
+  const tag = got.version;
+  const url = got.url || `https://github.com/${t.repo}/releases/download/${tag}/${t.asset}`;
+  let sha = null;
+  if (got.shaUrl) sha = await shaFile(got.shaUrl);
+  if (!sha) sha = got.hash;
+  if (!sha) return json({ error: "release has no SHA-256" }, { "cache-control": "no-store" }, 503);
+
+  return json(
+    { schema: 1, name: slug, version: tag.replace(/^v/, ""), tag, date: got.date, notes: got.notes, url, size: got.size, sha256: sha.toLowerCase() },
+    { "cache-control": "public, max-age=300", "x-content-type-options": "nosniff" },
+  );
+}
+
+async function shaFile(url) {
+  try {
+    const r = await fetch(url, { cf: { cacheTtl: 3600, cacheEverything: true } });
+    if (!r.ok) return null;
+    const m = (await r.text()).match(/\b[a-fA-F0-9]{64}\b/);
+    return m ? m[0] : null;
+  } catch (e) {
+    console.log("sha", url, String(e));
+    return null;
+  }
 }
 
 // ---------------------------------------------------------------- downloads
@@ -385,6 +432,6 @@ function text(body, status = 200) {
   return new Response(body, { status, headers: { "content-type": "text/plain; charset=utf-8" } });
 }
 
-function json(obj, headers = {}) {
-  return new Response(JSON.stringify(obj), { headers: { "content-type": "application/json", ...headers } });
+function json(obj, headers = {}, status = 200) {
+  return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", ...headers } });
 }
