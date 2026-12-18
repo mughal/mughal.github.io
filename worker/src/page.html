@@ -239,11 +239,12 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
       <td class="c-what">See what your browsers store, review Windows privacy
           settings and preview changes before you make them.
         <div class="news">
-          <span class="ver">New in v0.2.0</span>
+          <span class="ver">New in v0.3.0</span>
           <ul>
-            <li>Start with high-priority findings or jump to guided fixes.</li>
-            <li>Search findings and filter registry settings that need attention.</li>
-            <li>The desktop app saves full history URLs and page titles only if you opt in.</li>
+            <li>Read findings on cards with three text sizes. Expand
+                <b>Why this matters</b> to understand the risk.</li>
+            <li>Search by profile name and follow numbered steps for the
+                browser and profile that need attention.</li>
           </ul>
         </div>
       </td>
@@ -323,6 +324,16 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     <li>Search <b>Findings</b> for a site or topic. Choose <b>High priority</b>
         to see what to review first, or <b>Guided fixes</b> to preview changes.</li>
   </ul>
+  <p>When a change needs your input, choose <b>Manual steps</b> in Findings.
+     Open the guide under the affected profile. For example, if you have
+     saved passwords in both Chrome and Firefox, the Chrome guide shows
+     how to check the profile folder and open Google Password Manager.
+     The Firefox guide takes you through <code>about:profiles</code> and
+     <code>about:logins</code>. Windows settings and browser policies have
+     separate instructions.</p>
+  <p>Choose <b>Regular</b>, <b>Large</b> or <b>Extra large</b> on the cards.
+     The same text size carries over to fix previews. If an older scan
+     cannot identify a profile, run a fresh scan.</p>
   <p>In the desktop app, turn on <b>Keep full URLs</b> in <b>Scan options</b>
      if you want searchable page history. With it off, you still get domain
      totals and counts of links with tracking tags. <b>Forget pages</b> asks
