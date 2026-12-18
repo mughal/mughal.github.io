@@ -239,12 +239,11 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
       <td class="c-what">See what your browsers store, review Windows privacy
           settings and preview changes before you make them.
         <div class="news">
-          <span class="ver">New in v0.3.0</span>
+          <span class="ver">New in v0.4.0</span>
           <ul>
-            <li>Read findings on cards with three text sizes. Expand
-                <b>Why this matters</b> to understand the risk.</li>
-            <li>Search by profile name and follow numbered steps for the
-                browser and profile that need attention.</li>
+            <li>Click any dashboard total to see the records behind it.</li>
+            <li>Open browser settings from a finding card using the shortcut
+                beside the affected profile.</li>
           </ul>
         </div>
       </td>
@@ -324,6 +323,18 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     <li>Search <b>Findings</b> for a site or topic. Choose <b>High priority</b>
         to see what to review first, or <b>Guided fixes</b> to preview changes.</li>
   </ul>
+  <p>All nine dashboard totals are clickable. Try <b>Cross-site cookies</b>
+     to open the filtered cookie list, or <b>Tracker domains</b> to see which
+     domains matched the tracker list. Select a sensitive data row to review
+     the related finding.</p>
+  <p>Use a profile shortcut to request the relevant settings page. Looking
+     Glass checks the profile before launching. Chrome, Edge and other
+     Chromium browsers may block direct navigation. <b>Open + copy address</b>
+     also replaces your clipboard with the settings address. If only a window
+     opens, check the profile, then press <kbd>Ctrl+L</kbd>, <kbd>Ctrl+V</kbd>
+     and <kbd>Enter</kbd>. For Tor Browser or a custom installation, use
+     <b>Copy address</b>. Close the browser before applying a fix that needs
+     its files.</p>
   <p>When a change needs your input, choose <b>Manual steps</b> in Findings.
      Open the guide under the affected profile. For example, if you have
      saved passwords in both Chrome and Firefox, the Chrome guide shows
