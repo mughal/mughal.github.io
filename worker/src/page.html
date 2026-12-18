@@ -236,8 +236,17 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
         <a href="https://github.com/mughal/lookingglass">Looking Glass</a>
         <span class="sub">Windows 10 / 11 &middot; Rust</span>
       </td>
-      <td class="c-what">Shows what your browsers quietly keep about you, then
-          clears the parts you choose.</td>
+      <td class="c-what">See what your browsers store, review Windows privacy
+          settings and preview changes before you make them.
+        <div class="news">
+          <span class="ver">New in v0.2.0</span>
+          <ul>
+            <li>Start with high-priority findings or jump to guided fixes.</li>
+            <li>Search findings and filter registry settings that need attention.</li>
+            <li>The desktop app saves full history URLs and page titles only if you opt in.</li>
+          </ul>
+        </div>
+      </td>
       <td class="c-dl"><b class="count">&mdash;</b><span class="unit"> downloads</span></td>
       <td class="c-get">
         <a class="get"
@@ -302,17 +311,23 @@ dialog.sheet::backdrop { background: rgba(12, 14, 18, .55); }
     <span class="chip">no installer</span>
     <span class="chip">works offline</span>
   </div>
-  <p>It reads every Chrome, Edge, Brave, Vivaldi, Opera and Firefox profile on
-     the machine and says who holds data about you and what survives a
-     clear-up:</p>
+  <p>Choose <b>Scan now</b> to check Chrome, Edge, Brave, Vivaldi, Opera and
+     Firefox profiles in your Windows account, along with selected registry
+     settings. The dashboard shows open findings and warns you if parts of the
+     scan could not be completed.</p>
   <ul>
-    <li>sites keeping storage that nothing can account for &mdash; ranked above
-        the household names, because you at least know who Google is</li>
-    <li>what &ldquo;clear cookies&rdquo; politely leaves behind: Local Storage,
-        IndexedDB, service workers</li>
-    <li>extensions entitled to read every page you open, and the Windows
-        switches that quietly leave collection turned on</li>
+    <li>See which sites left data behind, even when there is no matching visit
+        in your history. A missing visit alone does not prove misuse.</li>
+    <li>Find extensions with broad access to your pages. In <b>Registry</b>,
+        narrow the list to settings marked for attention.</li>
+    <li>Search <b>Findings</b> for a site or topic. Choose <b>High priority</b>
+        to see what to review first, or <b>Guided fixes</b> to preview changes.</li>
   </ul>
+  <p>In the desktop app, turn on <b>Keep full URLs</b> in <b>Scan options</b>
+     if you want searchable page history. With it off, you still get domain
+     totals and counts of links with tracking tags. <b>Forget pages</b> asks
+     before permanently deleting saved page titles and URLs from the selected
+     scan. Your browser history and other scans stay intact.</p>
   <p>Every finding explains the actual risk in plain words. Where the fix is one
      it can make safely, a button does it &mdash; after showing exactly what
      will change, keeping a copy of whatever it removes, and flatly refusing to
